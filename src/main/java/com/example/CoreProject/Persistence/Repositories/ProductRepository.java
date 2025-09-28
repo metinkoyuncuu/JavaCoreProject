@@ -30,7 +30,14 @@ public interface ProductRepository
     @Query("SELECT p FROM Product p WHERE p.category.id = :categoryId AND p.isActive = true AND p.deletedDate IS NULL")
     Page<Product> findActiveByCategoryId(@Param("categoryId") Long categoryId, Pageable pageable);
 
-//    @Query("SELECT NEW com.example.CoreProject.Application.DTOs.ProductSummaryDto(p.id, p.name, p.price, p.category.name) " +
-//            "FROM Product p WHERE p.deletedDate IS NULL")
-//    List<ProductSummaryDto> findProductSummaries();
+    // Result pattern için ek metodlar
+    List<Product> findByIsActiveTrue();
+
+    List<Product> findByIsActiveTrueAndDeletedDateIsNull();
+
+    @Query("SELECT p FROM Product p WHERE p.name LIKE %:name% AND p.deletedDate IS NULL")
+    List<Product> findByNameContaining(@Param("name") String name);
+
+    @Query("SELECT COUNT(p) FROM Product p WHERE p.isActive = true AND p.deletedDate IS NULL")
+    long countActiveProducts();
 }
