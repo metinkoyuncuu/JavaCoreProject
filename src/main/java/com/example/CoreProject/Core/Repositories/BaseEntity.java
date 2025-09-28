@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public abstract class BaseEntity<TId> {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "ID")
     protected TId id;
 

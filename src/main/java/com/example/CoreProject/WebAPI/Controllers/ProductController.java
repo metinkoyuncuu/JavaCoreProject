@@ -24,67 +24,37 @@ public class ProductController {
     @GetMapping
     public ResponseEntity<ListResult<Product>> getAllProducts() {
         ListResult<Product> result = productService.getAllProducts();
-
-        if (result.isSuccess()) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<DataResult<Product>> getProductById(@PathVariable Long id) {
         DataResult<Product> result = productService.getProductById(id);
-
-        if (result.isSuccess()) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping
     public ResponseEntity<DataResult<Product>> addProduct(@RequestBody Product product) {
         DataResult<Product> result = productService.addProduct(product);
-
-        if (result.isSuccess()) {
-            return ResponseEntity.status(HttpStatus.CREATED).body(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<DataResult<Product>> updateProduct(@PathVariable Long id, @RequestBody Product product) {
         product.setId(id);
         DataResult<Product> result = productService.updateProduct(product);
-
-        if (result.isSuccess()) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Result> deleteProduct(@PathVariable Long id) {
         Result result = productService.deleteProduct(id);
-
-        if (result.isSuccess()) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping("/active")
     public ResponseEntity<ListResult<Product>> getActiveProducts() {
         ListResult<Product> result = productService.getActiveProducts();
-
-        if (result.isSuccess()) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 }
